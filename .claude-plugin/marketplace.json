@@ -1,0 +1,16 @@
+{
+  "name": "olav",
+  "owner": {
+    "name": "Open Lab for AI Verification",
+    "url": "https://github.com/ai-verification-observatory"
+  },
+  "plugins": [
+    {
+      "name": "olav-skills",
+      "source": "./",
+      "description": "Agent skills of the Open Lab for AI Verification: open problems, Google Doc mirrors, and writing skills to the lab's bar.",
+      "category": "research",
+      "keywords": ["ai-verification", "open-problems", "formalization", "research", "skills"]
+    }
+  ]
+}
