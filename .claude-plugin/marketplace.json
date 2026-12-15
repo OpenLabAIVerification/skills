@@ -2,7 +2,7 @@
   "name": "olav",
   "owner": {
     "name": "Open Lab for AI Verification",
-    "url": "https://github.com/ai-verification-observatory"
+    "url": "https://github.com/OpenLabAIVerification"
   },
   "description": "Agent skills for people who check what AI systems and AI compute actually did.",
   "plugins": [

@@ -3,10 +3,10 @@
   "description": "Agent skills of the Open Lab for AI Verification: open problems, autoresearch challenge proposals, Google Docs in Git and VS Code, and writing skills to the lab's bar.",
   "author": {
     "name": "Open Lab for AI Verification",
-    "url": "https://github.com/ai-verification-observatory"
+    "url": "https://github.com/OpenLabAIVerification"
   },
-  "homepage": "https://github.com/ai-verification-observatory/skills",
-  "repository": "https://github.com/ai-verification-observatory/skills",
+  "homepage": "https://github.com/OpenLabAIVerification/skills",
+  "repository": "https://github.com/OpenLabAIVerification/skills",
   "license": "Apache-2.0",
   "keywords": ["ai-verification", "open-problems", "formalization", "autoresearch", "benchmarks", "research", "skills"]
 }

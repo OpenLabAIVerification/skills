@@ -4,7 +4,7 @@ Agent skills guide tools that read files, run shell commands and call external s
 
 ## Reporting a problem
 
-Do not open a public issue for a secret leak, credential exposure, unsafe script or prompt-injection bug. Report it privately through [GitHub Security Advisories](https://github.com/ai-verification-observatory/skills/security/advisories/new) for this repository.
+Do not open a public issue for a secret leak, credential exposure, unsafe script or prompt-injection bug. Report it privately through [GitHub Security Advisories](https://github.com/OpenLabAIVerification/skills/security/advisories/new) for this repository.
 
 ## Trust boundaries
 

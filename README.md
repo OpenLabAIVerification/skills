@@ -1,6 +1,6 @@
 # OLAV skills
 
-[![check](https://github.com/ai-verification-observatory/skills/actions/workflows/check.yml/badge.svg)](https://github.com/ai-verification-observatory/skills/actions/workflows/check.yml)
+[![check](https://github.com/OpenLabAIVerification/skills/actions/workflows/check.yml/badge.svg)](https://github.com/OpenLabAIVerification/skills/actions/workflows/check.yml)
 
 A curated list of skills of the Open Lab for AI Verification.
 
@@ -16,7 +16,7 @@ The repository holds two things:
 **Claude Code**, as a plugin:
 
 ```bash
-claude plugin marketplace add ai-verification-observatory/skills
+claude plugin marketplace add OpenLabAIVerification/skills
 claude plugin install olav-skills@olav
 ```
 
@@ -30,7 +30,7 @@ claude plugin update olav-skills@olav
 **Codex, Cursor, OpenCode and other agents**, with [skills.sh](https://github.com/vercel-labs/skills):
 
 ```bash
-npx skills add ai-verification-observatory/skills
+npx skills add OpenLabAIVerification/skills
 ```
 
 Add `--skill open-problem` for one skill or `-a codex` for one agent. This copies the files, so run it again to update.

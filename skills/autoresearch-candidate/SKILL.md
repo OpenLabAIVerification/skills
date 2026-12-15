@@ -5,7 +5,7 @@ description: Turn a rough idea into a candidate for an autoresearch challenge on
 
 # Autoresearch candidate
 
-An autoresearch challenge tests in the open an empirical claim that AI verification relies on, such as how fast a computation can run on a given chip or how cheap a proof is to check. It fixes a target spec, an automated verifier and one metric, and lets people and coding agents iterate against a shared public baseline. The fields below follow the [call for proposals](https://github.com/ai-verification-observatory/autoresearch/discussions/1), whose TPoW-v1 entry is a complete example.
+An autoresearch challenge tests in the open an empirical claim that AI verification relies on, such as how fast a computation can run on a given chip or how cheap a proof is to check. It fixes a target spec, an automated verifier and one metric, and lets people and coding agents iterate against a shared public baseline. The fields below follow the [call for proposals](https://github.com/OpenLabAIVerification/autoresearch/discussions/1), whose TPoW-v1 entry is a complete example.
 
 Most ideas arrive as one sentence. The hard part is the verifier and the gaming analysis, not the write-up. This skill fills each field where it can without inventing intent, says what is still missing, and says plainly when an idea needs a human grader and so belongs in a research thread rather than a challenge.
 
