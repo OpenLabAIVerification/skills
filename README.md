@@ -43,6 +43,7 @@ Add `--skill open-problem` for one skill or `-a codex` for one agent. This copie
 |---|---|---|
 | [open-problem](skills/open-problem/SKILL.md) | Turns a rough idea into a problem entry: the verification claim that depends on it, the statement at an honest formalization level, known results with sources, and what counts as progress | You have a sentence or two about a problem that matters for AI verification and want it on a problem list |
 | [gdoc-mirror](skills/gdoc-mirror/SKILL.md) | Pulls a Google Doc into Markdown in a repository, comments kept when the tool allows, with provenance and a reviewable diff | A document is edited and commented in Google Docs, and its state should live on GitHub |
+| [gdoc-sidemark](skills/gdoc-sidemark/SKILL.md) | Shows a Google Doc and its comments in VS Code, then sends replies, resolutions and comments back, and edits as suggestions | You want to edit or answer comments in VS Code while co-authors stay in Google Docs |
 | [write-a-skill](skills/write-a-skill/SKILL.md) | Writes a skill for this repository, or reviews one, against the bar below | You want to add a skill here or check one before a pull request |
 
 ## Curated skills

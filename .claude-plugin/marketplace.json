@@ -9,7 +9,7 @@
     {
       "name": "olav-skills",
       "source": "./",
-      "description": "Agent skills of the Open Lab for AI Verification: open problems, Google Doc mirrors, and writing skills to the lab's bar.",
+      "description": "Agent skills of the Open Lab for AI Verification: open problems, Google Docs in Git and VS Code, and writing skills to the lab's bar.",
       "category": "research",
       "keywords": ["ai-verification", "open-problems", "formalization", "research", "skills"]
     }
