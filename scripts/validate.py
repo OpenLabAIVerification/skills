@@ -7,8 +7,10 @@ lowercase letters, digits and single hyphens, equal to the folder name;
 description 1 to 1024 characters; compatibility at most 500 characters.
 
 Repository rules (README, "The bar"): the description contains "Use when";
-SKILL.md is under 500 lines; relative links in SKILL.md resolve; README links
-every skill; the Claude Code plugin manifests parse and point at real paths.
+SKILL.md is under 500 lines; frontmatter has no duplicate keys; relative links
+resolve in every Markdown file of a skill and in the root documents; README
+links every skill and CHANGELOG names it; the Claude Code plugin manifests
+parse and point at real paths.
 
 Standard library only. Exit status 1 when anything fails.
 """
@@ -28,6 +30,7 @@ MAX_COMPATIBILITY = 500
 MAX_LINES = 500
 LINK = re.compile(r"\]\(([^)\s]+)\)")
 UNSAFE_PLAIN = re.compile(r"(: | #)")
+ROOT_DOCS = ("README.md", "CONTRIBUTING.md", "AGENTS.md", "CHANGELOG.md")
 
 
 def parse_frontmatter(text: str) -> dict[str, object]:
@@ -49,14 +52,18 @@ def parse_frontmatter(text: str) -> dict[str, object]:
         if not sep:
             raise ValueError(f"cannot parse frontmatter line: {line!r}")
         value = _scalar(raw.strip(), line)
+        key = key.strip()
         if indented:
             parent = data.get(current) if current else None
             if not isinstance(parent, dict):
                 raise ValueError(f"indented line outside a mapping: {line!r}")
-            parent[key.strip()] = value
+            target = parent
         else:
-            current = key.strip()
-            data[current] = {} if value == "" else value
+            current, target = key, data
+            value = {} if value == "" else value
+        if key in target:  # YAML loaders disagree on duplicates; some keep the first, some the last
+            raise ValueError(f"duplicate key {key!r}")
+        target[key] = value
     return data
 
 
@@ -126,11 +133,19 @@ def validate_skill(skill_dir: Path) -> list[str]:
     if n_lines >= MAX_LINES:
         err(f"SKILL.md has {n_lines} lines; keep it under {MAX_LINES} and move detail to references/")
 
-    for target in LINK.findall(text):
-        if re.match(r"[a-z]+:", target) or target.startswith("#"):
+    for md in sorted(skill_dir.rglob("*.md")):
+        errors += broken_links(md)
+    return errors
+
+
+def broken_links(md: Path) -> list[str]:
+    """Errors for relative Markdown links in md that point at nothing."""
+    errors = []
+    for target in LINK.findall(md.read_text(encoding="utf-8")):
+        if re.match(r"[a-z]+:", target) or target[:1] in "#<":  # URLs, anchors, template placeholders
             continue
-        if not (skill_dir / target.split("#")[0]).exists():
-            err(f"broken relative link: {target}")
+        if not (md.parent / target.split("#")[0]).exists():
+            errors.append(f"{md}: broken relative link: {target}")
     return errors
 
 
@@ -144,9 +159,16 @@ def validate_repo(root: Path) -> tuple[list[str], int]:
 
     readme = root / "README.md"
     readme_text = readme.read_text(encoding="utf-8") if readme.is_file() else ""
+    changelog = root / "CHANGELOG.md"
+    changelog_text = changelog.read_text(encoding="utf-8") if changelog.is_file() else ""
     for d in skill_dirs:
         if f"](skills/{d.name}/SKILL.md)" not in readme_text:
             errors.append(f"{readme}: no link to skills/{d.name}/SKILL.md in the catalog")
+        if f"`{d.name}`" not in changelog_text:
+            errors.append(f"{changelog}: no line names `{d.name}`")
+    for doc in ROOT_DOCS:
+        if (root / doc).is_file():
+            errors += broken_links(root / doc)
 
     for manifest in ("marketplace.json", "plugin.json"):
         path = root / ".claude-plugin" / manifest

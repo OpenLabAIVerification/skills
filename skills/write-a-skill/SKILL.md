@@ -17,7 +17,7 @@ Input: what the new skill should do, or `review <skill-name>`.
 
 Start from [assets/SKILL-template.md](assets/SKILL-template.md).
 
-- **Description**, at most 1,024 characters: what the skill does, then "Use when ..." with the words people actually say. Until the skill loads, the agent sees only its name and description, so this line decides whether it ever runs.
+- **Description**, at most 1,024 characters, in the third person: what the skill does, then "Use when ..." with the words people actually say. Until the skill loads, the agent sees only its name and description, so this line decides whether it ever runs. Quote the value if it contains `: `.
 - **Frontmatter** holds `name` and `description`, plus `license`, `compatibility`, `metadata` or `allowed-tools` if needed. Other fields fail the spec's validator; write arguments and options in the body instead.
 - **Body**, under 500 lines: the workflow as numbered steps an agent can follow without guessing. Long detail goes in `references/` (one level deep, each file linked from `SKILL.md`), templates in `assets/`, and deterministic steps in `scripts/` with a test in `tests/`.
 - **Profile first.** A skill that judges or produces work first says what it is looking at, and which of its steps or criteria apply.
@@ -29,7 +29,7 @@ Start from [assets/SKILL-template.md](assets/SKILL-template.md).
 
 ## Test
 
-Run the skill on the real case in a fresh session. Compare its output with what a careful person would have produced, fix the gaps, and run it again. Write down what it produced, for the pull request.
+First run the real case in a fresh session without the skill, and note what the agent gets wrong or skips. That is what the skill must fix; a skill that fixes nothing is not needed. Then run it with the skill. Compare its output with what a careful person would have produced, fix the gaps, and run it again. Write down what it produced, with and without the skill, for the pull request.
 
 ## Check and submit
 

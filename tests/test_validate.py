@@ -76,20 +76,47 @@ class SkillTest(unittest.TestCase):
         self.assertEqual(len(errors), 1)
         self.assertIn("assets/missing.md", errors[0])
 
+    def test_duplicate_key_fails(self) -> None:
+        text = GOOD.format(name="dup").replace("---\n\n", "name: dup\n---\n\n")
+        self.assertTrue(any("duplicate" in e for e in self.skill("dup", text)))
+
+    def test_broken_link_in_reference_fails(self) -> None:
+        errors = self.skill("refs", GOOD.format(name="refs"))
+        self.assertEqual(errors, [])
+        (self.tmp / "refs" / "references").mkdir()
+        (self.tmp / "refs" / "references" / "a.md").write_text("[ok](a.md) [up](../SKILL.md) [x](gone.md)\n")
+        errors = validate.validate_skill(self.tmp / "refs")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("gone.md", errors[0])
+
     def test_too_many_lines(self) -> None:
         self.assertTrue(any("lines" in e for e in self.skill("big", GOOD.format(name="big") + "x\n" * 500)))
 
-    def test_readme_must_link_each_skill(self) -> None:
+    def repo(self, readme: str, changelog: str) -> list[str]:
         (self.tmp / "skills" / "lonely").mkdir(parents=True)
         (self.tmp / "skills" / "lonely" / "SKILL.md").write_text(GOOD.format(name="lonely"), encoding="utf-8")
-        (self.tmp / "README.md").write_text("# empty\n", encoding="utf-8")
+        (self.tmp / "README.md").write_text(readme, encoding="utf-8")
+        (self.tmp / "CHANGELOG.md").write_text(changelog, encoding="utf-8")
         (self.tmp / ".claude-plugin").mkdir()
         market = {"name": "m", "owner": {"name": "o"}, "plugins": [{"name": "p", "source": "./"}]}
         (self.tmp / ".claude-plugin" / "marketplace.json").write_text(json.dumps(market), encoding="utf-8")
         (self.tmp / ".claude-plugin" / "plugin.json").write_text('{"name": "p"}', encoding="utf-8")
-        errors, _ = validate.validate_repo(self.tmp)
+        return validate.validate_repo(self.tmp)[0]
+
+    def test_readme_must_link_each_skill(self) -> None:
+        errors = self.repo("# empty\n", "- `lonely`\n")
         self.assertEqual(len(errors), 1)
         self.assertIn("skills/lonely/SKILL.md", errors[0])
+
+    def test_changelog_must_name_each_skill(self) -> None:
+        errors = self.repo("[l](skills/lonely/SKILL.md)\n", "# Changelog\n")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("`lonely`", errors[0])
+
+    def test_root_docs_links_are_checked(self) -> None:
+        errors = self.repo("[l](skills/lonely/SKILL.md) [x](CONTRIBUTING.md)\n", "- `lonely`\n")
+        self.assertEqual(len(errors), 1)
+        self.assertIn("CONTRIBUTING.md", errors[0])
 
 
 if __name__ == "__main__":

@@ -4,6 +4,7 @@
     "name": "Open Lab for AI Verification",
     "url": "https://github.com/ai-verification-observatory"
   },
+  "description": "Agent skills for people who check what AI systems and AI compute actually did.",
   "plugins": [
     {
       "name": "olav-skills",
