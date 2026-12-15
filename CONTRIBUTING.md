@@ -6,7 +6,7 @@ Two kinds of contribution: an OLAV skill, written and kept in this repository, o
 
 1. **Start from real work.** Bring a task someone in the lab did at least twice, with its inputs and result. Open an issue first if you are unsure whether it belongs here.
 2. **Write it** with the `write-a-skill` skill, or by hand from `skills/write-a-skill/assets/SKILL-template.md`. Read [the bar](README.md#the-bar) before you start.
-3. **Try it** on the real case in a fresh agent session, then fix what it got wrong.
+3. **Try it** on the real case in a fresh agent session without the skill first, then with it, and fix what it still gets wrong. In Claude Code, you can load this repository locally with `claude --plugin-dir .`.
 4. **Check it:**
 
    ```bash
@@ -25,7 +25,7 @@ An outside skill belongs on the list when it is:
 - **specific**: link to the skill's own folder, not just the repository;
 - **described from its source**: the line in the README paraphrases the skill's own `SKILL.md` description, which you read.
 
-Add one line under the right heading, in the format the list already uses, and say in the pull request when you read the source.
+Add one line under the right heading, in the format the list already uses, run `python3 scripts/validate.py --check-urls`, and say in the pull request when you read the source.
 
 ## Review
 

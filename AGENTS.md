@@ -19,7 +19,8 @@ The agent skills of the Open Lab for AI Verification, in the open [Agent Skills]
 ## Commands
 
 ```bash
-python3 scripts/validate.py                  # spec and repository checks
+python3 scripts/validate.py                  # spec and repository checks (offline)
+python3 scripts/validate.py --check-urls     # also verify curated skill URLs over the network
 python3 -m unittest discover -s tests        # tests
 claude plugin validate .                     # optional, if Claude Code is installed
 ```
@@ -30,6 +31,7 @@ claude plugin validate .                     # optional, if Claude Code is insta
 - Frontmatter holds only the spec's fields (`name`, `description`, `license`, `compatibility`, `metadata`, `allowed-tools`). Quote a value that contains `: `.
 - A new skill gets a row in the README table and a line in `CHANGELOG.md`. A curated entry gets a link to the skill's own folder and a description you read in its `SKILL.md`.
 - Scripts are Python 3.10 or later, standard library only, typed, with `--help` and a test. No network access unless a flag asks for it.
+- Keep `version` omitted in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json`: Claude Code falls back to the Git commit SHA so every commit on `main` updates installed plugins without manual bumps.
 - Never push, open pull requests, change repository settings or post on anyone's behalf without their explicit go-ahead. Prepare the command and the text.
 - No secrets, tokens or private data anywhere, including tests: build fake values at runtime.
 

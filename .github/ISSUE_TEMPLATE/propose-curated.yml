@@ -1,0 +1,41 @@
+name: Propose a curated skill
+description: Nominate an outside skill relevant to AI verification work
+labels: ["curated-skill"]
+body:
+  - type: markdown
+    attributes:
+      value: Curated entries link to a public, maintained skill folder whose `SKILL.md` you read.
+  - type: input
+    id: url
+    attributes:
+      label: Skill folder URL
+      description: Link to the skill's own folder (for example `https://github.com/org/repo/tree/main/skills/name`), not the repository root.
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Formal methods
+        - Security and audits
+        - Research and papers
+        - Engineering discipline
+        - Writing skills
+        - Other (explain below)
+    validations:
+      required: true
+  - type: input
+    id: license
+    attributes:
+      label: Source repository license
+      placeholder: Apache-2.0, MIT, ...
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: One-line description from its SKILL.md and relevance
+      description: Paraphrase the skill's own `SKILL.md` description, note the date you read it, and explain why it helps AI verification work.
+    validations:
+      required: true

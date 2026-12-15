@@ -17,9 +17,10 @@ Input: what the new skill should do, or `review <skill-name>`.
 
 Start from [assets/SKILL-template.md](assets/SKILL-template.md).
 
-- **Description**, at most 1,024 characters, in the third person: what the skill does, then "Use when ..." with the words people actually say. Until the skill loads, the agent sees only its name and description, so this line decides whether it ever runs. Quote the value if it contains `: `.
-- **Frontmatter** holds `name` and `description`, plus `license`, `compatibility`, `metadata` or `allowed-tools` if needed. Other fields fail the spec's validator; write arguments and options in the body instead.
-- **Body**, under 500 lines: the workflow as numbered steps an agent can follow without guessing. Long detail goes in `references/` (one level deep, each file linked from `SKILL.md`), templates in `assets/`, and deterministic steps in `scripts/` with a test in `tests/`.
+- **Description**, at most 1,024 characters, in the third person: what the skill does, then "Use when ..." with the words people actually say. Until the skill loads, the agent sees only its name and description, so this line decides whether it ever runs. Quote the value if it contains `: `, ` #`, or starts with a YAML indicator character (`[`, `{`, `&`, `*`, `!`, `%`, `@`, `` ` ``).
+- **Frontmatter** holds `name` and `description`, plus `license`, `compatibility`, `metadata` (a flat string-to-string map) or `allowed-tools` if needed. Other fields fail the spec's validator; write arguments and options in the body instead.
+- **Body**, under 500 lines: the workflow as numbered steps an agent can follow without guessing. Long detail goes in `references/` (one level deep, no subdirectories), templates in `assets/`, and every file in `references/` or `assets/` must be linked from `SKILL.md`.
+- **Scripts (optional):** deterministic steps go in `scripts/`, written in Python 3.10+, standard library only, typed, with `--help`, offline unless a flag asks for network access, and a matching `test_<stem>.py` in `tests/`.
 - **Profile first.** A skill that judges or produces work first says what it is looking at, and which of its steps or criteria apply.
 - **Ask once.** If it needs input only the person has, it asks in one round, each question with a proposed default.
 - **Evidence.** A skill that writes claims ties each one to a source and keeps what was checked apart from what was inferred.
@@ -33,10 +34,15 @@ First run the real case in a fresh session without the skill, and note what the 
 
 ## Check and submit
 
-1. `python3 scripts/validate.py` and `python3 -m unittest discover -s tests` pass.
-2. Add a row to the OLAV skills table in `README.md` and a line to `CHANGELOG.md`.
-3. Prepare the branch and the pull request text, including what the skill produced on the real case. The contributor opens the pull request.
+1. Run `python3 scripts/validate.py` and `python3 -m unittest discover -s tests`. If curated links changed, also run `python3 scripts/validate.py --check-urls`. If Claude Code is installed, run `claude plugin validate .`.
+2. Add a row to the OLAV skills table in `README.md` and a line to `CHANGELOG.md`. If the new skill broadens the plugin's scope, update the description and keywords in `.claude-plugin/plugin.json` and `.claude-plugin/marketplace.json` (leave `version` omitted so every commit on `main` ships).
+3. Prepare the branch and the pull request text, including what the skill produced with and without the skill on the real case. The contributor opens the pull request.
 
 ## Review mode
 
-For `review <skill-name>`: read the skill, run the validator, then report against each point under Write. For each one, say whether it passes or fails, quoting the line to change. Then judge the description: would it trigger on three realistic requests, and stay quiet on three near misses? Name the six requests you used.
+For `review <skill-name>`:
+
+1. Read the skill and all files in its folder, and run `python3 scripts/validate.py`.
+2. Report against each point under Write, plus repository integration (README table row, CHANGELOG line, `references/` depth and linkage, script rules if `scripts/` exists). For each one, say whether it passes or fails, quoting the line to change.
+3. Judge the description: would it trigger on three realistic requests, and stay quiet on three near misses? Name the six requests you used.
+4. Check whether the skill fixes a real failure mode that a baseline agent without the skill would get wrong.

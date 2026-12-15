@@ -1,0 +1,37 @@
+name: Propose an OLAV skill
+description: Suggest a new skill grounded in real AI verification work
+labels: ["skill-proposal"]
+body:
+  - type: markdown
+    attributes:
+      value: OLAV skills start from real work someone in the lab did at least twice. Check `skills/` and the curated list in `README.md` first.
+  - type: input
+    id: name
+    attributes:
+      label: Proposed skill name
+      placeholder: lowercase-with-hyphens
+    validations:
+      required: true
+  - type: textarea
+    id: real-case
+    attributes:
+      label: Real case
+      description: Describe the task done at least twice, its inputs, and its expected output (no private data).
+    validations:
+      required: true
+  - type: textarea
+    id: baseline-gap
+    attributes:
+      label: What an agent gets wrong without the skill
+      description: Concrete errors or skipped checks observed in a fresh session without a skill.
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: Checked `skills/` and the curated list in `README.md` for an existing skill
+          required: true
+        - label: No secrets, private data or unpublished work in this issue
+          required: true

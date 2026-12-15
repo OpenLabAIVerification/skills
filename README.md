@@ -1,5 +1,7 @@
 # OLAV skills
 
+[![check](https://github.com/ai-verification-observatory/skills/actions/workflows/check.yml/badge.svg)](https://github.com/ai-verification-observatory/skills/actions/workflows/check.yml)
+
 A curated list of skills of the Open Lab for AI Verification.
 
 These are agent skills for people who check what AI systems and AI compute actually did. They cover stating open problems precisely, keeping shared documents reviewable and running research with the evidence attached. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io/specification) format, so the same files work in Claude Code, Codex and the other agents that read it.
@@ -18,7 +20,12 @@ claude plugin marketplace add ai-verification-observatory/skills
 claude plugin install olav-skills@olav
 ```
 
-Every commit on `main` is a release. Update with `claude plugin marketplace update olav`.
+Every commit on `main` is a release. Update the marketplace and the installed plugin, then restart Claude Code:
+
+```bash
+claude plugin marketplace update olav
+claude plugin update olav-skills@olav
+```
 
 **Codex, Cursor, OpenCode and other agents**, with [skills.sh](https://github.com/vercel-labs/skills):
 
@@ -88,7 +95,7 @@ Every OLAV skill meets these, and `write-a-skill` reviews against them.
 
 ## Contributing
 
-Add an OLAV skill, improve one, or propose an outside skill for the curated list: see [CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repository read [AGENTS.md](AGENTS.md).
+Add an OLAV skill, improve one, or propose an outside skill for the curated list: see [CONTRIBUTING.md](CONTRIBUTING.md). Agents working in this repository read [AGENTS.md](AGENTS.md). To report a vulnerability, secret leak or prompt-injection bug, see [SECURITY.md](SECURITY.md).
 
 ## License
 
