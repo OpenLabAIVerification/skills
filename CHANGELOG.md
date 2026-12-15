@@ -4,6 +4,7 @@ One line per change a user would notice. Every commit on `main` is a release.
 
 ## 2026-12-15
 
+- `autoresearch-candidate` is new: turn an idea into an autoresearch challenge proposal and check it against the five tests for a good candidate.
 - `gdoc-sidemark` is new: work on a Google Doc in VS Code with its comments, and send replies, comments and suggested edits back.
 - `open-problem` adds a formalization gate reference (`references/formalization-guide.md`), a structured review mode, handling for already-resolved questions, and vacuity checks for formal statements.
 - `gdoc-mirror` supports refreshing directly from an existing mirror path, handles workspace `/u/0/d/` URLs, avoids empty timestamp-only commits, and checks multi-tab exports and dirty working trees.
