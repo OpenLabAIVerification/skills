@@ -4,7 +4,7 @@
 
 A curated list of skills of the Open Lab for AI Verification.
 
-These are agent skills for people who check what AI systems and AI compute actually did. They cover stating open problems precisely, keeping shared documents reviewable and running research with the evidence attached. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io/specification) format, so the same files work in Claude Code, Codex and the other agents that read it.
+These are agent skills for people who check what AI systems and AI compute actually did. They cover stating open problems precisely, proposing scored challenges, keeping shared documents reviewable and running research with the evidence attached. Each skill is a folder with a `SKILL.md` in the open [Agent Skills](https://agentskills.io/specification) format, so the same files work in Claude Code, Codex and the other agents that read it.
 
 The repository holds two things:
 
@@ -42,6 +42,7 @@ Add `--skill open-problem` for one skill or `-a codex` for one agent. This copie
 | Skill | What it does | Use when |
 |---|---|---|
 | [open-problem](skills/open-problem/SKILL.md) | Turns a rough idea into a problem entry: the verification claim that depends on it, the statement at an honest formalization level, known results with sources, and what counts as progress | You have a sentence or two about a problem that matters for AI verification and want it on a problem list |
+| [autoresearch-candidate](skills/autoresearch-candidate/SKILL.md) | Turns an idea into a challenge proposal: the claim it tests, a verifier that trusts nothing the submitter reports, one honest metric, hardware and budget, and gaming risks with their controls, then says whether it fits a challenge | You want to propose or review an autoresearch challenge, a verification benchmark or a target for an agent research loop |
 | [gdoc-mirror](skills/gdoc-mirror/SKILL.md) | Pulls a Google Doc into Markdown in a repository, comments kept when the tool allows, with provenance and a reviewable diff | A document is edited and commented in Google Docs, and its state should live on GitHub |
 | [gdoc-sidemark](skills/gdoc-sidemark/SKILL.md) | Shows a Google Doc and its comments in VS Code, then sends replies, resolutions and comments back, and edits as suggestions | You want to edit or answer comments in VS Code while co-authors stay in Google Docs |
 | [write-a-skill](skills/write-a-skill/SKILL.md) | Writes a skill for this repository, or reviews one, against the bar below | You want to add a skill here or check one before a pull request |
